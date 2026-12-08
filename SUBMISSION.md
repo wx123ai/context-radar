@@ -44,4 +44,4 @@ KVS via `@forge/kvs` (`storage:app`). Installable via Forge installation link fo
 ## Links to provide at submit time (need user accounts)
 - Installation link (from `forge install` / Share app, after user login)
 - Public YouTube demo video <5 min (see DEMO-SCRIPT.md)
-- GitHub repo: https://github.com/wx123ai/context-radar (to be created by user/Lux — NOT created yet, no account invented)
+- GitHub repo: https://github.com/wx123ai/context-radar (public, pushed 2026-12-08)
