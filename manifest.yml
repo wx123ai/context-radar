@@ -1,0 +1,39 @@
+modules:
+  jira:projectPage:
+    - key: context-radar-project-page
+      title: Context Radar
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      layout: basic
+  jira:issuePanel:
+    - key: context-radar-issue-panel
+      title: Context Brief
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  content:
+    styles:
+      - 'unsafe-inline'
+function:
+  - key: resolver
+    handler: index.handler
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # id is filled in by `forge register` after the user logs in with an Atlassian account.
+  # DO NOT invent an id here.
+  id: ari:cloud:ecosystem::app/PLACEHOLDER-FILLED-BY-FORGE-REGISTER
