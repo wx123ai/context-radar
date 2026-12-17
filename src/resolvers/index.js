@@ -59,7 +59,7 @@ function sanitizeSettings(input) {
       ? raw.excludeStatuses.split(',').map((s) => s.trim()).filter(Boolean)
       : DEFAULT_SETTINGS.excludeStatuses;
   return {
-    staleDays: clampInt(raw.staleDays, DEFAULT_SETTINGS.staleDays, 1, 90),
+    staleDays: clampInt(raw.staleDays, DEFAULT_SETTINGS.staleDays, 0, 90),
     nudgeCooldownDays: clampInt(raw.nudgeCooldownDays, DEFAULT_SETTINGS.nudgeCooldownDays, 0, 30),
     excludeStatuses: [...new Set(excludeStatuses.map((s) => String(s).slice(0, 100)))].slice(0, 20),
     nudgeTemplate:
@@ -85,7 +85,7 @@ async function jiraRequest(routeObj, options = {}) {
 // --- Stale Work Radar: issues in a project with no update for N days ---
 resolver.define('getStaleIssues', async ({ payload }) => {
   const settings = await getSettings();
-  const days = clampInt(payload?.staleDays, settings.staleDays, 1, 90);
+  const days = clampInt(payload?.staleDays, settings.staleDays, 0, 90);
   const projectKey = payload?.projectKey;
   if (!projectKey || !PROJECT_KEY_RE.test(projectKey)) throw new Error('projectKey is required');
   const excludedJql =
