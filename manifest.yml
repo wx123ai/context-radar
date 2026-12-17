@@ -36,4 +36,4 @@ app:
     architecture: arm64
   # id is filled in by `forge register` after the user logs in with an Atlassian account.
   # DO NOT invent an id here.
-  id: ari:cloud:ecosystem::app/PLACEHOLDER-FILLED-BY-FORGE-REGISTER
+  id: ari:cloud:ecosystem::app/76370512-8a89-409c-8660-fc72ac7f926c
