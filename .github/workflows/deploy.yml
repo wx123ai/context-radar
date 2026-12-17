@@ -17,7 +17,13 @@ jobs:
           FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
         run: echo "$FORGE_API_TOKEN" | forge login --email "$FORGE_EMAIL" --read-token --non-interactive
       - run: npm install
-      - run: forge developer-spaces create wx123ai-space --non-interactive || true
-      - run: forge register --non-interactive --accept-terms
-      - run: forge deploy --non-interactive
-      - run: forge install --site wx670192930.atlassian.net --product jira --non-interactive --confirm-scopes
+      - name: Register deploy install
+        run: |
+          forge developer-spaces create wx123ai-space --non-interactive --json > space.json || true
+          forge developer-spaces list --non-interactive --json > spaces.json || forge developer-spaces list --non-interactive > spaces.json
+          cat spaces.json
+          SPACE_ID=$(python3 -c "import json,sys; d=json.load(open('spaces.json')); items=d if isinstance(d,list) else d.get('spaces',d.get('items',[])); print(items[0].get('id') or items[0].get('developerSpaceId'))")
+          echo "space: $SPACE_ID"
+          forge register --non-interactive --accept-terms -s "$SPACE_ID"
+          forge deploy --non-interactive
+          forge install --site wx670192930.atlassian.net --product jira --non-interactive --confirm-scopes
