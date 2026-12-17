@@ -17,6 +17,7 @@ jobs:
           FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
         run: echo "$FORGE_API_TOKEN" | forge login --email "$FORGE_EMAIL" --read-token --non-interactive
       - run: npm install
-      - run: forge register --non-interactive --accept-terms || true
+      - run: forge developer-spaces create wx123ai-space --non-interactive || true
+      - run: forge register --non-interactive --accept-terms
       - run: forge deploy --non-interactive
       - run: forge install --site wx670192930.atlassian.net --product jira --non-interactive --confirm-scopes
