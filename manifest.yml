@@ -15,6 +15,9 @@ modules:
         function: resolver
       render: native
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: resolvers/index.handler
 resources:
   - key: main
     path: src/frontend/index.jsx
@@ -26,9 +29,6 @@ permissions:
   content:
     styles:
       - 'unsafe-inline'
-function:
-  - key: resolver
-    handler: index.handler
 app:
   runtime:
     name: nodejs24.x
