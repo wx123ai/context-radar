@@ -24,6 +24,6 @@ jobs:
           cat spaces.json
           SPACE_ID=$(python3 -c "import json,sys; d=json.load(open('spaces.json')); items=d if isinstance(d,list) else d.get('spaces',d.get('items',[])); print(items[0].get('id') or items[0].get('developerSpaceId'))")
           echo "space: $SPACE_ID"
-          forge register --non-interactive --accept-terms -s "$SPACE_ID"
+          forge register context-radar --non-interactive --accept-terms -s "$SPACE_ID"
           forge deploy --non-interactive
           forge install --site wx670192930.atlassian.net --product jira --non-interactive --confirm-scopes
