@@ -26,6 +26,6 @@ jobs:
           echo "space: $SPACE_ID"
           grep -q PLACEHOLDER manifest.yml && forge register context-radar --non-interactive --accept-terms -s "$SPACE_ID" || true
           forge deploy --non-interactive
-          forge install --site wx670192930.atlassian.net --product jira --non-interactive --confirm-scopes
+          forge install --site wx670192930.atlassian.net --product jira -e development --non-interactive --confirm-scopes
           git config user.name github-actions && git config user.email actions@github.com
           git add manifest.yml && git commit -m "Record Forge app id" && git push || true
